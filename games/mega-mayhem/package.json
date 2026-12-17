@@ -1,0 +1,22 @@
+{
+  "name": "mega-mayhem",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node build.mjs",
+    "start": "node dist/server.cjs",
+    "test": "npm run build && node tests/game.mjs",
+    "format": "prettier --write src tests build.mjs index.html package.json tsconfig.json assets.json",
+    "build:web": "npm run check && node build.mjs --web",
+    "compare": "node tests/compare.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "5.9"
+  }
+}

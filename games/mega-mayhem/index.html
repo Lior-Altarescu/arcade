@@ -1,0 +1,63 @@
+<!doctype html><meta charset="utf-8" /><title>
+  Mega Mayhem • Midnight Manhattan</title
+><meta name="viewport" content="width=device-width,initial-scale=1" /><link
+  rel="stylesheet"
+  href="./src/game.css"
+/>
+<div id="home">
+  <section id="scores">
+    <h2>LEADERBOARD</h2>
+    <small id="source">TOP 10 / LOCAL SCORES</small>
+    <div class="line head">
+      <span>#</span><span>PLAYER</span><span>MONSTER</span><span>POINTS</span>
+    </div>
+    <div id="entries"></div>
+    <div id="empty" hidden>
+      <svg viewBox="0 0 24 23" shape-rendering="crispEdges" aria-hidden="true">
+        <path
+          fill="#e68a2a"
+          fill-rule="evenodd"
+          d="M1 3H23V9H21V11H18V13H6V11H3V9H1ZM3 5V8H5V9H19V8H21V5Z"
+        />
+        <path
+          fill="#ffb226"
+          d="M5 1H19V11H17V13H15V15H13V18H17V20H7V18H11V15H9V13H7V11H5Z"
+        />
+        <path
+          fill="#fff087"
+          d="M5 1H19V3H5ZM7 3H9V11H7ZM11 6H15V8H11ZM7 18H17V19H7Z"
+        />
+        <path fill="#a7513a" d="M5 20H19V22H5Z" /></svg
+      ><b>Take the first spot</b><br />Finish a 5-minute run<br />and save your
+      score.
+    </div>
+  </section>
+  <div id="buttons">
+    <button disabled id="play">LOADING…</button
+    ><button disabled id="free">FREE PLAY</button>
+  </div>
+</div>
+<dialog id="board">
+  <h2 id="finalPoints"></h2>
+  <small id="scope" role="status"></small>
+  <form id="savePlayer">
+    <label for="nickname">Player name</label
+    ><input id="nickname" maxlength="14" required autocomplete="off" /><button
+      type="submit"
+    >
+      Save score</button
+    ><button id="skip" type="button">Skip</button>
+  </form>
+</dialog>
+<canvas width="1440" height="810"></canvas>
+<nav>
+  <div>
+    <button id="a">◀</button><button id="d">▶</button><button id="w">▲</button
+    ><button id="s">▼</button>
+  </div>
+  <div>
+    <button id=" ">JUMP</button><button id="k">GRAB</button
+    ><button id="j">SMASH</button>
+  </div>
+</nav>
+<script src="./src/main.ts" type="module"></script>

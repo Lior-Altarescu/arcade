@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+scanner=$(git config --local --get arcade.scanner || echo gitleaks)
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$local_sha" in
+    0000000000000000000000000000000000000000) continue ;;
+  esac
+  "$scanner" git --redact --no-banner --log-opts="$local_sha" . </dev/null
+done

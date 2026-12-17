@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 245" role="img" aria-label="Arcade — Browser games">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#100d33"/><stop offset="1" stop-color="#732479"/></linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe687"/><stop offset="1" stop-color="#ff3977"/></linearGradient>
+    <pattern id="windows" width="24" height="20" patternUnits="userSpaceOnUse">
+      <path fill="#171339" d="M0 0h24v20H0z"/><path fill="#503472" d="M3 4h6v8H3z"/><path fill="#ed698c" d="M14 4h6v8h-6z"/>
+    </pattern>
+    <path id="a" fill-rule="evenodd" d="M0 7V2h1V1h1V0h3v1h1v1h1v5H5V5H2v2ZM2 2v2h3V2Z"/>
+    <g id="logo" fill-rule="evenodd">
+      <use href="#a"/>
+      <path d="M8 0h6v1h1v3h-2v1h1v1h1v1h-3V6h-1V5h-1v2H8Zm2 2v1h3V2Z"/>
+      <path d="M17 0h6v2h-5v3h5v2h-6V6h-1V1h1Z"/>
+      <use href="#a" x="24"/>
+      <path d="M32 0h5v1h1v1h1v3h-1v1h-1v1h-5Zm2 2v3h2V4h1V3h-1V2Z"/>
+      <path d="M40 0h7v2h-5v1h4v1h-4v1h5v2h-7Z"/>
+    </g>
+  </defs>
+  <rect width="1080" height="245" fill="url(#sky)"/>
+  <circle cx="870" cy="139" r="105" fill="url(#sun)"/>
+  <path stroke="#722367" stroke-width="5" d="M765 134h210m-210 16h210m-210 17h210m-210 18h210"/>
+  <path fill="url(#windows)" d="M580 245v-30h60v-55h55v-60h46v65h50v38h55v-27h49v-60h42V84h10V58h4v26h10v32h10v61h35V88h50v50h24v107Z"/>
+  <path fill="#0e0c2a" d="M0 245v-14h650v-30h76v-15h60v30h53v-20h70v-41h26v56h70v-16h75v50Z"/>
+  <path stroke="#71faff" stroke-width="4" d="M684 39v18m-9-9h18m325-21v14m-7-7h14M42 29v12m-6-6h12"/>
+  <use href="#logo" transform="translate(68 68) scale(12)" fill="#fe4385"/>
+  <use href="#logo" transform="translate(68 60) scale(12)" fill="#fff3bc"/>
+  <text x="68" y="199" font-family="monospace" font-size="23" font-weight="bold" fill="#76fff4" letter-spacing="6">BROWSER GAMES</text>
+</svg>

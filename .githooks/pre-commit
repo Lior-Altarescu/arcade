@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+scanner=$(git config --local --get arcade.scanner || echo gitleaks)
+exec "$scanner" git --pre-commit --staged --redact --no-banner .

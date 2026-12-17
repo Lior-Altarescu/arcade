@@ -1,0 +1,28 @@
+{
+  "city": "city.png",
+  "fleet": "fleet.png",
+  "people": "runners.png",
+  "enemies": "foes.png",
+  "monsters": ["beast0.png", "beast1.png", "beast2.png"],
+  "districts": [
+    "place0.png",
+    "place1.png",
+    "place2.png",
+    "place3.png",
+    "place4.png",
+    "place5.png",
+    "place6.png",
+    "place7.png"
+  ],
+  "buildings": ["block0.png", "block1.png"],
+  "props": "extra0.png",
+  "ruins": "extra1.png",
+  "flight": "flight.png",
+  "street": "streets.png",
+  "fire": "cityArt1.png",
+  "park": "park.png",
+  "water": "water.png",
+  "bosses": ["boss0.png", "boss1.png"],
+  "spire": "spire.png",
+  "voidEye": "void.png"
+}

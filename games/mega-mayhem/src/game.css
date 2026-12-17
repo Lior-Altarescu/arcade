@@ -1,0 +1,243 @@
+* {
+  user-select: none;
+  touch-action: none;
+}
+body {
+  background: #070a1a;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  overflow: hidden;
+}
+canvas {
+  width: min(100vw, 177.7778dvh);
+  image-rendering: pixelated;
+}
+nav {
+  display: none;
+  position: fixed;
+  bottom: 2%;
+  width: 98%;
+  justify-content: space-between;
+}
+button {
+  border: 2px solid white;
+  background: #091733cc;
+  color: white;
+  border-radius: 12px;
+  padding: 10px;
+  font: bold 15px monospace;
+}
+@media (pointer: coarse) {
+  nav {
+    display: flex;
+  }
+}
+
+dialog {
+  touch-action: pan-y;
+  max-height: 80dvh;
+  overflow: auto;
+  background: #0c1430;
+  color: white;
+  border: 2px solid #39e4dc;
+  border-radius: 12px;
+  padding: 24px;
+  width: min(480px, 82vw);
+  font: 600 16px monospace;
+}
+dialog::backdrop {
+  background: #060a20d9;
+}
+dialog h2 {
+  margin: 0 0 6px;
+  color: #ffc631;
+}
+small,
+.mine {
+  color: #52fce5;
+}
+#rows {
+  margin: 16px 0;
+}
+#rows * {
+  touch-action: pan-y;
+  overflow-wrap: anywhere;
+}
+#rows div {
+  display: grid;
+  grid-template-columns: 10% 40% 26% 24%;
+  padding: 8px 0;
+  border-top: 1px solid #293660;
+  font-size: clamp(11px, 2vw, 16px);
+}
+#rows span:last-child {
+  text-align: right;
+  color: gold;
+}
+input {
+  background: #192951;
+  border: 1px solid #99adcf;
+  color: white;
+  font: inherit;
+  width: 48%;
+  padding: 10px;
+  user-select: text;
+}
+dialog button {
+  cursor: pointer;
+  font-size: 13px;
+}
+dialog h3 {
+  margin: 10px 0 3px;
+}
+dialog input {
+  width: 42%;
+}
+body:has(dialog[open]) nav {
+  display: none;
+}
+dialog label {
+  display: block;
+  margin: 12px 0 5px;
+}
+
+#home {
+  position: absolute;
+  width: min(100vw, 177.7778dvh);
+  aspect-ratio: 16/9;
+  container-type: inline-size;
+  color: white;
+  font-family: monospace;
+}
+body:has(#home:not([hidden])) nav {
+  display: none;
+}
+#scores {
+  box-sizing: border-box;
+  position: absolute;
+  inset: 8% 4% 8% 57%;
+  background: linear-gradient(#211843f7, #060923f7);
+  border: 0.19cqw solid #58e2fd;
+  box-shadow:
+    0 0 0 0.4cqw #0b0920,
+    0 0.75cqw #2364a4,
+    0 0 2cqw #3dbbff77;
+  padding: 2cqw 1.8cqw;
+}
+#scores h2 {
+  color: #ffdc67;
+  margin: 0;
+  font-size: 2.5cqw;
+  letter-spacing: -0.08cqw;
+  text-shadow: 0 0.24cqw #8a3425;
+}
+#scores small {
+  font-size: 1.07cqw;
+  display: block;
+  margin: 0.7cqw 0 1.25cqw;
+  letter-spacing: 0.08cqw;
+}
+#scores .line {
+  display: grid;
+  grid-template-columns: 10% 42% 23% 25%;
+  align-items: center;
+  font: bold 1.42cqw monospace;
+  height: 3.32cqw;
+  border-top: 1px solid #a9beff33;
+}
+#scores .line span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#scores .line span:last-child {
+  text-align: right;
+  color: #ffda69;
+}
+#scores .line span:nth-child(3) {
+  font-size: 1.12cqw;
+  color: #c9bcff;
+}
+#scores .head {
+  font-size: 1.05cqw;
+  color: #9cadd7;
+  height: 2.3cqw;
+}
+#empty {
+  text-align: center;
+  font: bold 1.45cqw/1.6 monospace;
+  color: #e8e6ff;
+  margin-top: 5.2cqw;
+}
+#empty svg {
+  display: block;
+  margin: auto auto 2cqw;
+  width: 9cqw;
+  filter: drop-shadow(0 0 1.6cqw #ffbd2e55);
+}
+#empty b {
+  font-size: 1.95cqw;
+  color: #ffdf83;
+}
+#buttons {
+  position: absolute;
+  inset: 78% 47% auto 5%;
+  display: flex;
+  gap: 1.4cqw;
+}
+#buttons button {
+  font: bold 1.65cqw monospace;
+  padding: 1.12cqw 0.7cqw;
+  cursor: pointer;
+  flex: 1;
+  color: white;
+  border-radius: 0.32cqw;
+  border: 0.22cqw solid #67fbff;
+  box-shadow:
+    0 0.45cqw #137b92,
+    0 0.7cqw #0b0923;
+  background: #11143bf7;
+}
+#buttons #play {
+  background: linear-gradient(#ffe88c, #ffb522);
+  border-color: #fff2a3;
+  color: #251334;
+  flex: 1.6;
+  box-shadow:
+    0 0.45cqw #b74918,
+    0 0.7cqw #0b0923;
+}
+#buttons button:hover,
+#buttons button:focus-visible {
+  filter: brightness(1.18);
+  transform: translateY(-0.2cqw);
+}
+#buttons button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+#savePlayer {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#savePlayer label {
+  width: 100%;
+}
+#savePlayer input {
+  width: 100%;
+  box-sizing: border-box;
+}
+#savePlayer button {
+  flex: 1;
+}
+#savePlayer button[type="submit"] {
+  background: #ffd261;
+  color: #130c28;
+}
+#scope {
+  display: block;
+  margin: 1em 0;
+}
