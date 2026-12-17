@@ -2,7 +2,7 @@
 
 A side-scrolling pixel-art destruction game built with TypeScript and Canvas 2D. Pick Brutus, Cinder or Havoc and chase a high score across eight districts in five minutes.
 
-[**Play Mega Mayhem**](https://mega-mayhem.vercel.app/) · [Back to Arcade](../../)
+**[▶ Play live on Vercel](https://mega-mayhem.vercel.app/)** · [Production build](#production-build) · [Engineering notes](../../README.md#engineering-decisions)
 
 [![Brutus in the suburbs at sunset](docs/gameplay.jpg)](https://mega-mayhem.vercel.app/)
 
@@ -49,11 +49,49 @@ The local server stores scores in dist/Mayhem-scores.sqlite. Back it up before d
 
 After a district moves fully offscreen with a 200-pixel margin, it can rebuild half its ruins rounded up, oldest first, up to three. Partial damage and defeated bosses stay as they were. Up to ten missing targets return and up to two additional vehicles or park pedestrians can be active. Each district has a 25-second cooldown between refreshes.
 
-## Verify and publish
+## Verification
 
-Run these commands inside games/mega-mayhem.
+From this game directory, run `npm test` with Chrome installed. The suite builds the game and exercises five areas.
 
-- `npm run check` runs strict TypeScript checks.
-- `npm test` builds the game and exercises gameplay, district returns and a temporary SQLite database. Install Google Chrome first.
-- `npm run compare -- path/to/previous.html` compares a seeded browser run with an earlier standalone build.
-- `npm run build:web` makes a static site in web/ with WebP assets. Publish that folder for browser-local scores. No shared database is included in this build.
+| Test | What a failure catches |
+| --- | --- |
+| [Gameplay](tests/game.mjs) | A changed score in the seeded run, a duplicated carried object or uncontrolled respawns |
+| [SQLite integration](tests/game.mjs) | A duplicate row after a retry, acceptance of an invalid score or data lost on restart |
+| [Mobile](tests/mobile.mjs) | Stuck inputs after a cancelled touch, broken two-finger controls or inaccessible buttons after rotation |
+| [Audio](tests/audio.mjs) | Silent effects, clipping in a crowded scene or audible output while muted |
+| [Street rendering](tests/streets.mjs) | Pavement sliding past buildings, a fixed skyline or a street that stays on screen during a climb |
+
+For a visual comparison with an earlier standalone build, run `npm run compare -- path/to/previous.html`. The [comparison script](tests/compare.mjs) replays the same inputs and compares frame hashes, final score and dialog state. Intentional artwork or camera changes can change those hashes.
+
+## Production build
+
+[**mega-mayhem.vercel.app**](https://mega-mayhem.vercel.app/) serves a static site. Pushes affecting this workspace on `main` trigger a Vercel production build. The [project configuration](vercel.json) is relative to the game directory.
+
+| Setting | Value |
+| --- | --- |
+| Project root | `games/mega-mayhem` |
+| Build command | `npm run build:web` |
+| Output directory | `web/` |
+| Score storage | Browser-local on each device |
+
+Run `npm run build:web` here to reproduce the deployment. The [npm script](package.json) checks types first. The [build script](build.mjs) then converts PNGs to WebP with Sharp and bundles TypeScript with esbuild. The SQLite server only ships in the local build.
+
+### Verify a release
+
+1. Match the production deployment’s Git commit ID to `git rev-parse HEAD` on the revision you want to verify.
+2. Check that Vercel has assigned the production domain to that deployment.
+3. Run the [touch tests](tests/mobile.mjs) against the live URL in a fresh Chrome session.
+
+From this directory in PowerShell, run
+
+```powershell
+$env:LIVE = "https://mega-mayhem.vercel.app/"
+try { node tests/mobile.mjs }
+finally { Remove-Item Env:LIVE }
+```
+
+In Bash or Zsh, run
+
+```sh
+LIVE=https://mega-mayhem.vercel.app/ node tests/mobile.mjs
+```
