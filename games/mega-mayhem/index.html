@@ -1,9 +1,9 @@
 <!doctype html><meta charset="utf-8" /><title>
   Mega Mayhem • Midnight Manhattan</title
-><meta name="viewport" content="width=device-width,initial-scale=1" /><link
-  rel="stylesheet"
-  href="./src/game.css"
-/>
+><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+/><link rel="stylesheet" href="./src/game.css" />
 <div id="home">
   <section id="scores">
     <h2>LEADERBOARD</h2>
@@ -50,14 +50,34 @@
   </form>
 </dialog>
 <canvas width="1440" height="810"></canvas>
-<nav>
-  <div>
-    <button id="a">◀</button><button id="d">▶</button><button id="w">▲</button
-    ><button id="s">▼</button>
+
+<nav aria-label="Game controls" hidden>
+  <div id="mobileStats">
+    <span id="health"></span><strong id="points"></strong
+    ><span id="remaining"></span>
   </div>
-  <div>
-    <button id=" ">JUMP</button><button id="k">GRAB</button
-    ><button id="j">SMASH</button>
+  <div id="district"></div>
+  <div id="notice"></div>
+  <div id="hint"></div>
+  <div id="mobileBar">
+    <button data-key="c" id="rosterButton" aria-label="Choose monster">
+      Roster
+    </button>
+    <button data-key="p" id="pauseButton">Pause</button>
+    <button data-key="m" id="soundButton">Mute</button>
+    <button data-key="r" id="homeButton">Home</button>
+  </div>
+  <div id="pad" role="group" aria-label="Move and climb">
+    <button data-key="w" aria-label="Climb up">▲</button>
+    <button data-key="a" aria-label="Move left">◀</button>
+    <button data-key="d" aria-label="Move right">▶</button>
+    <button data-key="s" aria-label="Climb down">▼</button>
+  </div>
+  <div id="actions">
+    <button data-key="q" id="special">Power</button>
+    <button data-key="k" id="grab">Grab</button>
+    <button data-key=" " id="jump">Jump</button>
+    <button data-key="j" id="smash">Smash</button>
   </div>
 </nav>
 <script src="./src/main.ts" type="module"></script>

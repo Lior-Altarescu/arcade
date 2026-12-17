@@ -1,3 +1,4 @@
+import { touch, bindTouch } from "./touch";
 import { panel } from "./leaderboard";
 import { game, controls, player, combatState } from "./state";
 import { startGame, choose } from "./title";
@@ -69,6 +70,10 @@ canvas.onpointerdown = (e) => {
     if (i >= 0 && i < 3 && y >= 174 && y <= 652) choose(i);
     return;
   }
+  if (touch.matches) {
+    if (player.hp <= 0) location.reload();
+    return;
+  }
   if (y >= 103 && y < 140 && x < 306) {
     changeMode();
     return;
@@ -79,11 +84,7 @@ canvas.onpointerdown = (e) => {
     game.menu = true;
     return;
   }
-  if (
-    Math.abs(y - (matchMedia("(pointer:coarse)").matches ? 675 : 764)) < 35 &&
-    x > 405 &&
-    x < 1035
-  ) {
+  if (Math.abs(y - 764) < 35 && x > 405 && x < 1035) {
     press("q");
     controls.keys.q = false;
     return;
@@ -94,17 +95,4 @@ window.onkeydown = (e) => {
   if (!e.repeat) press(key(e));
 };
 window.onkeyup = (e) => releaseKey(key(e));
-window.onblur = () => {
-  releaseKey(" ");
-  controls.keys = {};
-};
-for (let b of document.querySelectorAll<HTMLButtonElement>("nav button")) {
-  b.onpointerdown = (e) => {
-    b.setPointerCapture(e.pointerId);
-    press(b.id);
-  };
-  b.onpointerup =
-    b.onpointercancel =
-    b.onlostpointercapture =
-      () => releaseKey(b.id);
-}
+bindTouch(press, releaseKey);

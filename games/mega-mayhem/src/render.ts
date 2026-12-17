@@ -1,3 +1,4 @@
+import { touch } from "./touch";
 import { ctx, glow, rect, label } from "./canvas";
 import {
   game,
@@ -80,6 +81,21 @@ export function render() {
   bossWarning();
   for (let w of particles.words) label(w.t, w.x, w.y, 27, w.color);
   ctx.restore();
+  if (touch.matches && !game.finished) {
+    if (game.menu) return showRoster();
+
+    if (game.paused || player.hp <= 0) {
+      rect(0, 0, 1440, 810, "#080526bb");
+      label(
+        player.hp <= 0 ? "TAP TO RESTART" : "PAUSED",
+        720,
+        405,
+        64,
+        "#ffd240",
+      );
+    }
+    return;
+  }
   rect(70, 26, 267, 32, "white");
   rect(72, 28, 263, 28, "#151028");
   for (let i = 0; i < 10; i++) {
@@ -130,7 +146,7 @@ export function render() {
     "#ffe491",
     "left",
   );
-  if (!matchMedia("(pointer:coarse)").matches)
+  if (!touch.matches)
     label(
       (motion.hero === 1
         ? "A D MOVE   TAP SPACE TO FLAP"
@@ -142,7 +158,7 @@ export function render() {
     );
   let throwing = motion.hero === 0 && player.carry?.type === "heavy",
     ready = throwing || !motion.cooldowns.q;
-  let sy = matchMedia("(pointer:coarse)").matches ? 675 : 764;
+  const sy = 764;
   rect(405, sy - 23, 630, 30, "#080f24cc");
   label(
     "Q  " +

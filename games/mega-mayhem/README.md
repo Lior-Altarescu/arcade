@@ -21,6 +21,10 @@ Choose a five-minute run to compete for a high score, or Free Play to explore. F
 | C then 1 / 2 / 3 | Switch monsters |
 | P / M | Pause or toggle sound |
 
+### Phone and tablet controls
+
+Play in portrait or landscape. Slide your left thumb between arrows to move or climb. Use your other thumb to jump, smash, grab or activate your special. Tap Flap repeatedly to keep Cinder in the air. Tap your monster’s name to switch characters. Pause before returning to the home screen.
+
 ## Run locally
 
 Install Node.js 24 or newer and run these commands from the repo root.

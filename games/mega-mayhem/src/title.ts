@@ -1,3 +1,4 @@
+import { touch } from "./touch";
 import {
   game,
   controls,
@@ -79,7 +80,9 @@ export function drawTitle() {
     ctx.restore();
   }
   label(
-    "ENTER  START     /     8 DISTRICTS     /     8 BOSSES",
+    touch.matches
+      ? "8 DISTRICTS     /     8 BOSSES"
+      : "ENTER  START     /     8 DISTRICTS     /     8 BOSSES",
     415,
     759,
     20,
@@ -105,7 +108,7 @@ export function choose(i: number) {
     motion.cooldowns = timers[i];
     player.speed = 0;
   }
-  document.getElementById(" ")!.textContent = i === 1 ? "FLAP" : "JUMP";
+  document.getElementById("jump")!.textContent = i === 1 ? "FLAP" : "JUMP";
   motion.hero = game.cursor = i;
   game.menu = false;
   controls.keys = {};
@@ -128,7 +131,9 @@ export function showRoster() {
     ctx.drawImage(sp, x + 206 - w / 2, 512 - h, w, h);
     label(name.toUpperCase(), x + 206, 577, 43, col);
     label(
-      ["Q  RIP WALL SECTION", "TAP SPACE  FLAP   Q  FIRE", "Q  CHARGE"][i],
+      touch.matches
+        ? ["RIP WALL", "FLAP + FIRE", "CHARGE"][i]
+        : ["Q  RIP WALL SECTION", "TAP SPACE  FLAP   Q  FIRE", "Q  CHARGE"][i],
       x + 206,
       614,
       18,
@@ -137,7 +142,9 @@ export function showRoster() {
     if (active) label("▼", x + 206, 222, 29, col);
   });
   label(
-    "1   2   3     •     CLICK TO SELECT     •     C TO CLOSE",
+    touch.matches
+      ? "TAP A MONSTER TO PLAY"
+      : "1   2   3     •     CLICK TO SELECT     •     C TO CLOSE",
     720,
     727,
     21,

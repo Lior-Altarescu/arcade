@@ -1,3 +1,4 @@
+import { updateTouch } from "./touch";
 import { createRepopulation } from "./repopulation";
 import manifest from "../assets.json";
 import "./input";
@@ -23,7 +24,7 @@ import { endRound } from "./round";
 import { update } from "./simulation";
 import { say } from "./hud";
 import { render } from "./render";
-import { startGame } from "./title";
+import { startGame, choose } from "./title";
 createCity();
 const refreshCity = createRepopulation();
 const files = Object.values(manifest).flat();
@@ -103,6 +104,7 @@ Promise.all(files.map(load)).then((images) => {
     let delta = Math.max(0, (now - prev) / 1000);
     prev = now;
     frame(delta);
+    updateTouch(choose);
     render();
     requestAnimationFrame(loop);
   }
