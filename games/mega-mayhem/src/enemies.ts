@@ -1,3 +1,4 @@
+import { sound } from "./audio";
 import type { Actor } from "./model";
 import {
   wanted,
@@ -12,7 +13,7 @@ import {
 } from "./state";
 import { say } from "./hud";
 import { breakSprite, pop } from "./effects";
-import { sound } from "./canvas";
+
 export function mayhem(points: number) {
   wanted.quiet = 0;
   if (wanted.level) return;
@@ -55,7 +56,7 @@ export function advance() {
         if (player.carry === o) player.carry = null;
       }
   }
-  sound(730, 0.6);
+  sound("alert");
 }
 export const hitPower: Record<string, number> = {
   police: 3,
@@ -73,5 +74,5 @@ export function enemyHit(o: Actor) {
   player.hurt = o.home !== undefined ? 1.25 : amount >= 15 ? 1 : 0.65;
   o.cool = amount >= 15 ? 2.6 : 2;
   pop(player.x, player.y - 184, "-" + amount + " HP", "#ff6363");
-  sound(amount >= 15 ? 55 : 96);
+  sound(amount >= 15 ? "heavyHurt" : "hurt");
 }

@@ -1,3 +1,4 @@
+import { sound } from "./audio";
 import type { Actor } from "./model";
 import {
   world,
@@ -11,7 +12,7 @@ import {
   player,
 } from "./state";
 import { rand, pick, GROUND } from "./geometry";
-import { glow, ctx, sound, rect } from "./canvas";
+import { glow, ctx, rect } from "./canvas";
 import { frameFor, sizeOf } from "./sprites";
 export function fireSprite(x: number, y: number, size: number, offset: number) {
   let phase = world.time * 10 + offset,
@@ -24,7 +25,7 @@ export function pop(x: number, y: number, t: string, color = "#ffe065") {
   particles.words.push({ x, y, t, color, life: 1 });
 }
 export function explode(x: number, y: number, r = 1) {
-  sound(100, 0.38, "sawtooth", 0.09);
+  sound("blast");
   for (let i = 0; i < 95 * r; i++) {
     let a = rand() * 6.28,
       v = rand() * 385 * r;
@@ -78,7 +79,7 @@ export function breakSprite(o: Actor) {
       sway: rand() * 6,
       cloth: pick(["#f44650", "#239cef", "#ff9929"]),
     });
-    sound(890, 0.35, "triangle");
+    sound("yell");
     return;
   }
   const color =
@@ -132,7 +133,7 @@ export function breakSprite(o: Actor) {
   }
   burst(0, 0, 0, t === "mech" ? 126 : t === "army" ? 110 : 76);
   if (t === "ufo") {
-    sound(1580, 0.7, "sine");
+    sound("ufo");
     scatter(x, y, 36, ["#43ebff", "#c558ff", "#f6faff"]);
     return;
   }
@@ -151,15 +152,17 @@ export function breakSprite(o: Actor) {
         spin: 15,
         life: 3,
       });
-    if (t === "taxi") sound(340, 0.48, "square");
-    else sound(930, 0.66, "triangle");
+    if (t === "taxi") sound("taxi");
+    else sound("siren");
   }
   if (t === "bus") {
+    sound("glass");
     burst(-54, 0, 0.13, 65);
     burst(54, 0, 0.29, 80);
     scatter(x, y, 25, ["#affbff", "#498edc"]);
   }
   if (t === "army") {
+    sound("metal");
     burst(0, -44, 0.26, 113);
     scatter(x, y, 22, ["#9a9e8d", "#454231", "#ff9914"]);
   }
@@ -182,7 +185,7 @@ export function breakSprite(o: Actor) {
     burst(-39, 23, 0.18, 75);
     burst(36, -38, 0.34, 85);
     burst(0, 51, 0.5, 110);
-    sound(70, 0.9, "sawtooth");
+    sound("mech");
   }
 }
 export function updateDestruction(dt: number) {

@@ -119,7 +119,6 @@ export const images = {
 
 export const controls = {
   keys: {} as Record<string, boolean>,
-  audio: undefined as AudioContext | undefined,
 };
 
 export const game = {

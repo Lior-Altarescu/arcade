@@ -1,3 +1,4 @@
+import { toggleMute, unlockSound } from "./audio";
 import { touch, bindTouch } from "./touch";
 import { panel } from "./leaderboard";
 import { game, controls, player, combatState } from "./state";
@@ -36,11 +37,11 @@ export function press(k: string) {
     return;
   }
   if (k === "r") location.reload();
-  if (k === "m") game.muted = !game.muted;
+  if (k === "m") toggleMute();
   if (k === "p" || k === "escape") game.paused = !game.paused;
   if (game.paused || player.hp <= 0) return;
   if (!"wasdjkq ".includes(k)) return;
-  controls.audio ??= new AudioContext();
+  unlockSound();
   game.started = true;
   if (k === "k") grab();
   if (k === "j") {

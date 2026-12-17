@@ -1,3 +1,4 @@
+import { sound } from "./audio";
 import { widths } from "./state";
 import type { Actor, Jet } from "./model";
 import {
@@ -11,7 +12,7 @@ import {
   particles,
   extras,
 } from "./state";
-import { ctx, rect, glow, sound, label } from "./canvas";
+import { ctx, rect, glow, label } from "./canvas";
 import { pop, explode, scatter } from "./effects";
 import { destroy } from "./destruction";
 export function prop(o: Actor) {
@@ -141,7 +142,7 @@ export function breakProp(o: Actor) {
       ? ["#8d4622", "#ffd894", "#ffaf55"]
       : ["#586f96", "#ffc349", "#9adfff", "#dc3365"],
   );
-  sound(wood ? 210 : 450, 0.26, "triangle");
+  sound(wood ? "wood" : "metal");
 }
 export function detail(o: Actor) {
   let t = o.type;

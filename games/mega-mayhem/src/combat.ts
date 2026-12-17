@@ -1,3 +1,4 @@
+import { sound } from "./audio";
 import type { Smash } from "./model";
 import {
   player,
@@ -10,7 +11,7 @@ import {
   bursts,
 } from "./state";
 import { GROUND, clamp } from "./geometry";
-import { sound, rect, ctx } from "./canvas";
+import { rect, ctx } from "./canvas";
 import { destroy, damage } from "./destruction";
 import { mayhem } from "./enemies";
 import { explode, scatter, pop } from "./effects";
@@ -33,7 +34,7 @@ export function punch(mode: Smash) {
   let x = player.x + (slam ? 0 : up ? 47 : run ? 152 : 100) * player.dir,
     y = player.y - (slam ? 12 : up ? 222 : 119);
   let hits = (combatState.airStrike ? 2 : 1) * (bonus[1] ? 2 : 1);
-  sound(slam ? 79 : up ? 260 : run ? 135 : 175, slam ? 0.32 : 0.15);
+  sound(slam ? "slam" : up ? "uppercut" : run ? "dashHit" : "punch");
   combatState.impact = {
     x,
     y,
@@ -228,7 +229,7 @@ export function grab() {
     player.carry = o;
     combatState.grabAge = 0;
     combatState.origin = { x: o.x, y: o.y };
-    sound(500);
+    sound("grab");
   } else if (airborne()) {
     combatState.queued = true;
     combatState.queuedDirection = smashDirection();
@@ -264,7 +265,7 @@ export function actions(dt: number) {
       o.v = (motion.hero === 0 ? 925 : 690) * player.dir;
       o.vy = controls.keys.w ? -530 : controls.keys.s ? 220 : -130;
       o.age = 0;
-      sound(380);
+      sound("throw");
     }
   }
   if (player.carry) combatState.grabAge += dt;

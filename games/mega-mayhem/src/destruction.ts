@@ -1,6 +1,7 @@
+import { sound } from "./audio";
 import type { Actor, Building } from "./model";
 import { GROUND, rand, pick, clamp } from "./geometry";
-import { sound } from "./canvas";
+
 import { lip } from "./physics";
 import { scatter, explode, pop, breakSprite } from "./effects";
 import {
@@ -61,6 +62,7 @@ export function damage(b: Building, x: number, y: number, power: number) {
     b.tiles[part.id] = 0;
     scatter(part.cx, part.cy, 13, colors);
   }
+  sound(wood ? "wood" : glass ? "glass" : metal ? "metal" : "brick");
   b.damage++;
   b.last = world.time;
   totals.hits++;
@@ -69,6 +71,7 @@ export function damage(b: Building, x: number, y: number, power: number) {
   pop(first.cx, first.cy - 38, "+" + 250);
   mayhem(b.damage === b.limit ? 3 : 1);
   if (b.damage >= b.limit) {
+    sound("collapse");
     b.fall = 0.01;
     b.lean = x < b.x + b.w / 2 ? -1 : 1;
     for (let o of world.things)
@@ -114,11 +117,11 @@ export function destroy(o: Actor) {
     player.hp = Math.min(100, player.hp + 30);
     scatter(o.x, o.y, 40, ["#55fffb", "#ededff"]);
     pop(o.x, o.y - 100, "+30 HP");
-    sound(950);
+    sound("heal");
   } else if (art[o.type]) breakSprite(o);
   else if (o.type === "hydrant" || o.type === "tank") {
     particles.jets.push({ born: world.time, x: o.x, y: o.y, life: 4 });
-    sound(1250, 0.7, "triangle");
+    sound("water");
     pop(o.x, o.y - 55, "SPLASH!");
   } else if (o.type === "tree") {
     let leaves = [
@@ -143,7 +146,7 @@ export function destroy(o: Actor) {
         color: pick(leaves),
         life: 3.6,
       });
-    sound(200);
+    sound("wood");
   } else if (o.type === "bench") {
     scatter(
       o.x,
@@ -151,7 +154,7 @@ export function destroy(o: Actor) {
       17,
       o.seed === 1 ? ["#183341", "#7fd5c7"] : ["#994729", "#ed9b42", "#303042"],
     );
-    sound(330);
+    sound("wood");
   } else if (o.type !== "person") {
     explode(o.x, o.y - 20, o.type === "fuel" ? 1.6 : 0.68);
     scatter(o.x, o.y - 30, 14, ["#fa6b24", "#30304e", "#f7c451"]);

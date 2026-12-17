@@ -1,3 +1,4 @@
+import { sound } from "./audio";
 import type { Building } from "./model";
 import {
   controls,
@@ -12,7 +13,7 @@ import {
   bonus,
 } from "./state";
 import { GROUND, clamp, CITY_WIDTH } from "./geometry";
-import { sound, ctx, glow, rect } from "./canvas";
+import { ctx, glow, rect } from "./canvas";
 import { make } from "./city";
 import { scatter, pop, explode } from "./effects";
 import { grab } from "./combat";
@@ -69,7 +70,7 @@ export function heavyLift(b: Building) {
   combatState.origin = { x, y };
   detonate(b, x, y - 45);
   scatter(x, y - 40, 24, ["#81515c", "#d68048", "#ffce8b"]);
-  sound(106, 0.52);
+  sound("rip");
   pop(x, y - 145, "Q / K  THROW");
 }
 export function spell(k: string) {
@@ -144,7 +145,7 @@ export function spell(k: string) {
       if (Math.hypot(ox - vx * u, oy - vy * u) < 35 + u * 65) destroy(o);
     }
   }
-  sound(630, 0.4, "triangle");
+  sound(motion.hero === 2 ? "charge" : "fire");
 }
 export function detonate(b: Building, x: number, y: number) {
   b.damage = b.limit - 1;

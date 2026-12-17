@@ -1,3 +1,4 @@
+import { sound } from "./audio";
 import type { Building } from "./model";
 import {
   motion,
@@ -10,7 +11,7 @@ import {
   bonus,
 } from "./state";
 import { GROUND, clamp, CITY_WIDTH } from "./geometry";
-import { sound } from "./canvas";
+
 import { scatter } from "./effects";
 export function jumpOrFlap() {
   if (
@@ -27,7 +28,7 @@ export function jumpOrFlap() {
     player.vy = -805;
     player.flapAt = world.time;
     player.jump = 0.25;
-    sound(435, 0.18, "triangle");
+    sound("flap");
   } else if (
     !motion.rushTime &&
     (player.wall || player.y >= GROUND || player.roof)
@@ -36,7 +37,7 @@ export function jumpOrFlap() {
     player.wall = null;
     player.roof = null;
     player.jump = 0.25;
-    sound(310);
+    sound("jump");
   }
 }
 export function edge(b: Building, dir: number) {
@@ -185,7 +186,10 @@ export function movePlayer(dt: number) {
           (standing === b && player.vy >= 0) ||
           (prev <= top && player.y >= top)
         ) {
-          if (player.vy > 310) motion.land = 0.16;
+          if (player.vy > 310) {
+            motion.land = 0.16;
+            sound("land");
+          }
           player.y = top;
           player.vy = 0;
           player.roof = b;
@@ -198,7 +202,10 @@ export function movePlayer(dt: number) {
         player.vy = Math.max(player.vy, 0);
       }
       if (player.y >= GROUND) {
-        if (player.vy > 310) motion.land = 0.16;
+        if (player.vy > 310) {
+          motion.land = 0.16;
+          sound("land");
+        }
         player.y = GROUND;
         player.vy = 0;
       }

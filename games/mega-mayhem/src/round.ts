@@ -1,5 +1,6 @@
+import { sound } from "./audio";
 import { duration, game, controls } from "./state";
-import { sound } from "./canvas";
+
 import { leaderboard } from "./leaderboard";
 export function clockText() {
   let n = Math.ceil(duration - game.elapsed);
@@ -15,6 +16,6 @@ export function endRound() {
   game.elapsed = duration;
   controls.keys = {};
   game.record = game.score > game.best;
-  sound(850, 0.7, "triangle");
+  sound("finish");
   leaderboard();
 }

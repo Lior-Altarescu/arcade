@@ -1,3 +1,4 @@
+import { sound } from "./audio";
 import {
   world,
   tokens,
@@ -9,7 +10,7 @@ import {
   game,
 } from "./state";
 import { rand, pick, clamp, CITY_WIDTH, GROUND } from "./geometry";
-import { sound, glow, ctx, rect, label } from "./canvas";
+import { glow, ctx, rect, label } from "./canvas";
 import { pop, scatter } from "./effects";
 export let nextDrop = 0;
 export function tryDrop(x: number, y: number, chance: number) {
@@ -40,7 +41,7 @@ export function pickupStep(dt: number) {
       t.spent = true;
       bonus[t.id] = [9, 10, 8][t.id];
       pop(player.x, player.y - 220, perkNames[t.id]);
-      sound(1020, 0.35, "triangle");
+      sound("pickup");
       scatter(t.x, t.y, 12, [tints[t.id], "#ffffdf"]);
     }
   if (bonus[2]) player.hurt = Math.max(0.04, player.hurt);

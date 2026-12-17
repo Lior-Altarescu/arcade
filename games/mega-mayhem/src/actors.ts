@@ -1,6 +1,7 @@
+import { sound } from "./audio";
 import { wanted, world, player, motion } from "./state";
 import { rand, clamp, pick, CITY_WIDTH, GROUND } from "./geometry";
-import { sound } from "./canvas";
+
 import { make } from "./city";
 import { carryPosition } from "./monster";
 import { activeBoss, hitBoss } from "./bosses";
@@ -124,7 +125,7 @@ export function updateActors(dt: number) {
       o.bounce = world.time;
       player.y = GROUND - 50;
       player.vy = -1130;
-      sound(540, 0.4, "triangle");
+      sound("bounce");
     }
     if (o.tier) {
       if (o.retreat) {

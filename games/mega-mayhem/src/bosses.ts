@@ -1,3 +1,4 @@
+import { sound } from "./audio";
 import type { Boss } from "./model";
 import { cutBeast } from "./sprites";
 import {
@@ -12,7 +13,7 @@ import {
   motion,
 } from "./state";
 import { GROUND, clamp } from "./geometry";
-import { ctx, sound, glow, rect, label } from "./canvas";
+import { ctx, glow, rect, label } from "./canvas";
 import { scatter, pop, explode } from "./effects";
 import { mayhem } from "./enemies";
 import { tryDrop } from "./pickups";
@@ -164,7 +165,7 @@ export function hitBoss(b: Boss, n: number) {
     kind: "mech",
   });
   tryDrop(b.x, b.y, 0.5);
-  sound(98, 0.6, "sawtooth");
+  sound("victory");
   say(b.name + " DOWN  +3,000");
 }
 export function bossStep(dt: number) {
@@ -201,7 +202,7 @@ export function bossStep(dt: number) {
         player.hp = Math.max(0, player.hp - b.power);
         player.hurt = 1;
         motion.flinch = 0.24;
-        sound(82);
+        sound("heavyHurt");
         pop(player.x, player.y - 205, "-" + b.power + " HP", "#ff6766");
       }
     }
@@ -220,7 +221,7 @@ export function bossStep(dt: number) {
   }
   if (d < b.range - 12 && Math.abs(player.y - b.y) < 178 && b.cool <= 0) {
     b.wind = 0.82 - b.z * 0.035;
-    sound(322, 0.13, "triangle");
+    sound("warning");
   }
 }
 export function drawBoss() {

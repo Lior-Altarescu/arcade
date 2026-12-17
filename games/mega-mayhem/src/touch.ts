@@ -55,7 +55,6 @@ export function bindTouch(
     (pad.contains(b) ? pad : b).setPointerCapture(e.pointerId);
     if (b.dataset.key === "p" || b.dataset.key === "c") reset();
     move(e.pointerId, b.dataset.key);
-    if (controls.audio?.state === "suspended") void controls.audio.resume();
   };
   pad.onpointermove = (e) => {
     if (!pad.hasPointerCapture(e.pointerId)) return;

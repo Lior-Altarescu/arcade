@@ -6,7 +6,7 @@
     "check": "tsc --noEmit",
     "build": "npm run check && node build.mjs",
     "start": "node dist/server.cjs",
-    "test": "npm run build && node tests/game.mjs && node tests/mobile.mjs",
+    "test": "npm run build && node tests/game.mjs && node tests/mobile.mjs && node tests/audio.mjs",
     "format": "prettier --write src tests build.mjs index.html package.json tsconfig.json assets.json",
     "build:web": "npm run check && node build.mjs --web",
     "compare": "node tests/compare.mjs"
