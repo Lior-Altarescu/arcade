@@ -1,40 +1,98 @@
 import type { Building } from "./model";
 import { zoneAt, world, span, images, ruins } from "./state";
-import { clamp, GROUND } from "./geometry";
+import { clamp, GROUND, VIEW_WIDTH } from "./geometry";
 import { ctx, rect, glow, label } from "./canvas";
 import { fireSprite } from "./effects";
 export const wipe = document.createElement("canvas");
 wipe.width = 1440;
 wipe.height = 810;
 export const wc = wipe.getContext("2d")!;
-export function backdrop() {
-  let d = zoneAt(world.cam + 720);
-  function paint(g: CanvasRenderingContext2D, i: number) {
-    let offset = clamp((world.cam + 720 - i * span + 830) / 5660, 0, 1);
-    let v = 0;
+// The district art includes a street. Cut at the back of each sidewalk
+// (above the fence in the suburbs and above the railing in the sky district).
+// These positions use the game's 810px viewport, including the harbor crop.
+const streetTop = [622, 685, 690, 695, 685, 716, 686, 709];
+const plateWidth = 1808;
+wc.imageSmoothingEnabled = false;
+
+function paintDistrict(
+  g: CanvasRenderingContext2D,
+  district: number,
+  camera: number,
+  lift: number,
+) {
+  const plate = images.plates[district];
+  const height = district === 6 ? 943 : 810;
+  const top = streetTop[district];
+  const sourceY = (plate.height * top) / height;
+  const localX = camera - district * span;
+  const parallax = clamp((localX + VIEW_WIDTH / 2 + 830) / 5660, 0, 1);
+  // Fill the space exposed during a climb with the upper artwork only.
+  const horizon = Math.min(top + lift, wipe.height);
+  g.drawImage(
+    plate,
+    0,
+    0,
+    plate.width,
+    sourceY,
+    -Math.round(parallax * (plateWidth - VIEW_WIDTH)),
+    0,
+    plateWidth,
+    horizon,
+  );
+  if (horizon >= wipe.height) return;
+
+  // Mirror alternate strips so every tile meets an identical edge. Use the
+  // same rounded camera as the buildings, even while entering from the left.
+  for (
+    let tile = Math.floor(localX / plateWidth);
+    tile * plateWidth - localX < VIEW_WIDTH;
+    tile++
+  ) {
+    const x = tile * plateWidth - localX;
+    const flipped = tile % 2 !== 0;
+    g.save();
+    g.translate(x + (flipped ? plateWidth : 0), horizon);
+    if (flipped) g.scale(-1, 1);
     g.drawImage(
-      images.plates[i],
-      -Math.round(offset * 368),
-      v,
-      1808,
-      i === 6 ? 943 : 810,
+      plate,
+      0,
+      sourceY,
+      plate.width,
+      plate.height - sourceY,
+      0,
+      0,
+      plateWidth,
+      height - top,
     );
+    g.restore();
   }
-  let edge = Math.round((world.cam + 720) / span);
-  if (edge <= 0 || edge >= 8 || Math.abs(edge * span - world.cam - 720) > 965) {
-    paint(ctx, d);
+}
+
+export function backdrop() {
+  const camera = Math.round(world.cam);
+  const lift = Math.round(world.lift);
+  const center = camera + VIEW_WIDTH / 2;
+  const edge = Math.round(center / span);
+  const split = edge * span - camera;
+  const fade = 245;
+  if (
+    edge <= 0 ||
+    edge >= streetTop.length ||
+    split < -fade ||
+    split > VIEW_WIDTH + fade
+  ) {
+    paintDistrict(ctx, zoneAt(center), camera, lift);
     return;
   }
-  paint(ctx, edge - 1);
-  let split = edge * span - world.cam;
+  paintDistrict(ctx, edge - 1, camera, lift);
   wc.globalCompositeOperation = "source-over";
-  paint(wc, edge);
+  paintDistrict(wc, edge, camera, lift);
   wc.globalCompositeOperation = "destination-in";
-  let g = wc.createLinearGradient(split - 245, 0, split + 245, 0);
+  const g = wc.createLinearGradient(split - fade, 0, split + fade, 0);
   g.addColorStop(0, "transparent");
   g.addColorStop(1, "#fff");
   wc.fillStyle = g;
-  wc.fillRect(0, 0, 1440, 810);
+  wc.fillRect(0, 0, wipe.width, wipe.height);
   ctx.drawImage(wipe, 0, 0);
 }
 export function ambience() {
